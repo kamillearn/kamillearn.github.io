@@ -33,6 +33,48 @@ img, video {
 }
 
 /* ================================
+   Accessibility: Skip link + Focus
+================================ */
+.skip-link {
+    position: fixed;
+    top: -60px;
+    left: 1rem;
+    z-index: 100000;
+    background: #64ffda;
+    color: #0e172a;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: top 0.25s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+    outline: none;
+}
+
+/* Visible keyboard focus ring on every interactive element.
+   focus-visible = keyboard only, never on mouse click. */
+a:focus-visible,
+button:focus-visible,
+.cta-btn:focus-visible,
+.tech-tag:focus-visible,
+.contact-email-btn:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid #64ffda;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Numeric section labels use the mono accent font */
+.mono, .section-num {
+    font-family: 'Fira Code', ui-monospace, monospace;
+    font-feature-settings: 'ss01';
+}
+
+/* ================================
    Custom Cursor
 ================================ */
 .cursor {
@@ -131,7 +173,7 @@ body::before {
 /* ================================
    Hero Animations
 ================================ */
-.hero-animate {
+.js .hero-animate {
     opacity: 0;
     transform: translateY(28px);
     animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -164,40 +206,20 @@ body::before {
 /* ================================
    Scroll Reveal
 ================================ */
-.reveal {
-    opacity: 0;
-    transform: translateY(24px);
+.reveal, .reveal-left, .reveal-right {
     transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
+.js .reveal { opacity: 0; transform: translateY(24px); }
+.js .reveal-left { opacity: 0; transform: translateX(-24px); }
+.js .reveal-right { opacity: 0; transform: translateX(24px); }
 
-.reveal-left {
-    opacity: 0;
-    transform: translateX(-24px);
-    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-left.visible {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-.reveal-right {
-    opacity: 0;
-    transform: translateX(24px);
-    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
+.reveal.visible,
+.reveal-left.visible,
 .reveal-right.visible {
     opacity: 1;
-    transform: translateX(0);
+    transform: none;
 }
 
 /* ================================
