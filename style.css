@@ -33,6 +33,48 @@ img, video {
 }
 
 /* ================================
+   Accessibility: Skip link + Focus
+================================ */
+.skip-link {
+    position: fixed;
+    top: -60px;
+    left: 1rem;
+    z-index: 100000;
+    background: #64ffda;
+    color: #0e172a;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: top 0.25s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+    outline: none;
+}
+
+/* Visible keyboard focus ring on every interactive element.
+   focus-visible = keyboard only, never on mouse click. */
+a:focus-visible,
+button:focus-visible,
+.cta-btn:focus-visible,
+.tech-tag:focus-visible,
+.contact-email-btn:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid #64ffda;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Numeric section labels use the mono accent font */
+.mono, .section-num {
+    font-family: 'Fira Code', ui-monospace, monospace;
+    font-feature-settings: 'ss01';
+}
+
+/* ================================
    Custom Cursor
 ================================ */
 .cursor {
@@ -129,9 +171,75 @@ body::before {
 }
 
 /* ================================
+   Hero: gradient name, status pill, ghost CTA
+================================ */
+.gradient-text {
+    background: linear-gradient(120deg, #ffffff 0%, #ccd6f6 40%, #64ffda 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64ffda;
+    background: rgba(100, 255, 218, 0.07);
+    border: 1px solid rgba(100, 255, 218, 0.2);
+    border-radius: 9999px;
+    letter-spacing: 0.02em;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #64ffda;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.status-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #64ffda;
+    animation: statusPulse 2s ease-out infinite;
+}
+
+@keyframes statusPulse {
+    0%   { transform: scale(1);   opacity: 0.7; }
+    70%  { transform: scale(2.6); opacity: 0;   }
+    100% { transform: scale(2.6); opacity: 0;   }
+}
+
+.cta-btn-ghost {
+    position: relative;
+    transition: color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.cta-btn-ghost:hover {
+    color: #64ffda;
+    background: rgba(100, 255, 218, 0.04);
+    transform: translateY(-2px);
+}
+
+.cta-btn-ghost:hover span {
+    transform: translateX(3px);
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+/* ================================
    Hero Animations
 ================================ */
-.hero-animate {
+.js .hero-animate {
     opacity: 0;
     transform: translateY(28px);
     animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -164,40 +272,20 @@ body::before {
 /* ================================
    Scroll Reveal
 ================================ */
-.reveal {
-    opacity: 0;
-    transform: translateY(24px);
+.reveal, .reveal-left, .reveal-right {
     transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
+.js .reveal { opacity: 0; transform: translateY(24px); }
+.js .reveal-left { opacity: 0; transform: translateX(-24px); }
+.js .reveal-right { opacity: 0; transform: translateX(24px); }
 
-.reveal-left {
-    opacity: 0;
-    transform: translateX(-24px);
-    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-left.visible {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-.reveal-right {
-    opacity: 0;
-    transform: translateX(24px);
-    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
+.reveal.visible,
+.reveal-left.visible,
 .reveal-right.visible {
     opacity: 1;
-    transform: translateX(0);
+    transform: none;
 }
 
 /* ================================
@@ -282,6 +370,89 @@ body::before {
 
 .project-card:hover .project-content .bg-dark-800 {
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ================================
+   Experience Timeline
+================================ */
+.timeline {
+    position: relative;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1.5rem;
+    position: relative;
+}
+
+/* Monogram badge = timeline node */
+.exp-node {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.exp-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #112240;
+    border: 1px solid rgba(100, 255, 218, 0.25);
+    color: #64ffda;
+    font-family: 'Fira Code', ui-monospace, monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+    z-index: 2;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Support real logo images dropped in later */
+.exp-badge img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.timeline-item:hover .exp-badge {
+    border-color: rgba(100, 255, 218, 0.6);
+    box-shadow: 0 0 18px rgba(100, 255, 218, 0.18);
+    transform: translateY(-2px);
+}
+
+/* Vertical connecting line between nodes */
+.timeline-item:not(:last-child) .exp-node::after {
+    content: '';
+    position: absolute;
+    top: 60px;
+    bottom: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(to bottom, rgba(100, 255, 218, 0.3), rgba(100, 255, 218, 0.05));
+    z-index: 1;
+}
+
+@media (max-width: 640px) {
+    .timeline-item {
+        grid-template-columns: 40px 1fr;
+        gap: 1rem;
+    }
+    .exp-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+    }
+    .timeline-item:not(:last-child) .exp-node::after {
+        top: 48px;
+    }
 }
 
 /* ================================
@@ -885,5 +1056,8 @@ body::before {
         animation: none !important;
         transform: none !important;
         opacity: 1 !important;
+    }
+    .status-dot::after {
+        animation: none !important;
     }
 }

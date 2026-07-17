@@ -63,6 +63,13 @@ class CustomFooter extends HTMLElement {
                     color: #64ffda;
                 }
 
+                a:focus-visible,
+                button:focus-visible {
+                    outline: 2px solid #64ffda;
+                    outline-offset: 4px;
+                    border-radius: 4px;
+                }
+
                 .divider {
                     color: #2d3748;
                     user-select: none;

@@ -72,6 +72,17 @@ class CustomNavbar extends HTMLElement {
                     color: #64ffda;
                 }
 
+                /* Keyboard focus rings (Shadow DOM needs its own) */
+                a:focus-visible,
+                button:focus-visible {
+                    outline: 2px solid #64ffda;
+                    outline-offset: 4px;
+                    border-radius: 4px;
+                }
+                .mobile-menu-btn:focus-visible {
+                    outline-offset: 6px;
+                }
+
                 .nav-links a.active::after,
                 .nav-links a:hover::after {
                     width: 100%;
