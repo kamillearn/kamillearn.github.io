@@ -79,11 +79,17 @@
 
     <!-- Hero Section -->
     <section id="introduction" class="py-32 min-h-screen flex flex-col justify-center" data-label="00. Introduction">
-      <p class="text-primary-500 mb-4 hero-animate" style="--delay: 0.1s; animation-play-state: paused;">
+      <div class="hero-animate mb-6" style="--delay: 0.05s; animation-play-state: paused;">
+        <span class="status-pill">
+          <span class="status-dot"></span>
+          Open to opportunities
+        </span>
+      </div>
+      <p class="text-primary-500 mono mb-4 hero-animate" style="--delay: 0.1s; animation-play-state: paused;">
         Hi, my name is
       </p>
-      <h1 class="text-6xl md:text-7xl font-bold text-white mb-4 hero-animate" style="--delay: 0.25s; animation-play-state: paused;">
-        Kamil Karim.
+      <h1 class="text-6xl md:text-7xl font-bold mb-4 hero-animate" style="--delay: 0.25s; animation-play-state: paused;">
+        <span class="gradient-text">Kamil Karim.</span>
       </h1>
       <h2 class="text-4xl md:text-5xl font-semibold text-gray-400 mb-6 hero-animate" style="--delay: 0.4s; animation-play-state: paused;">
         I work in BI, data &amp; security.
@@ -93,10 +99,15 @@
         Security, Business Intelligence and Data Analytics. I build reliable dashboards and data workflows, write clear
         documentation, and support teams with structured, dependable delivery.
       </p>
-      <div class="hero-animate" style="--delay: 0.7s; animation-play-state: paused;">
-        <a href="#about"
+      <div class="flex flex-wrap gap-4 hero-animate" style="--delay: 0.7s; animation-play-state: paused;">
+        <a href="#projects"
           class="cta-btn border border-primary-500 text-primary-500 px-7 py-3 rounded hover:bg-primary-500/10 transition-all duration-300 inline-block w-max">
-          Let's Begin
+          View My Work
+        </a>
+        <a href="#contact"
+          class="cta-btn-ghost text-secondary-500 px-7 py-3 rounded transition-all duration-300 inline-flex items-center gap-2 w-max">
+          Get in touch
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
@@ -104,7 +115,7 @@
     <!-- About Section -->
     <section id="about" class="py-32" data-label="01. About Me">
       <h2
-        class="reveal flex items-center text-2xl font-semibold text-white mb-12 after:content-[''] after:ml-5 after:block after:w-64 after:h-px after:bg-gray-700">
+        class="reveal flex items-center text-2xl font-semibold text-white mb-12 after:content-[''] after:ml-5 after:block after:flex-1 after:max-w-[16rem] after:h-px after:bg-gray-700">
         <span class="text-primary-500 mr-2 mono">01.</span> About Me
       </h2>
       <div class="flex flex-col md:flex-row gap-12">
@@ -133,7 +144,7 @@
     <!-- Experience Section -->
     <section id="experience" class="py-32" data-label="02. Experience">
       <h2
-        class="reveal flex items-center text-2xl font-semibold text-white mb-12 after:content-[''] after:ml-5 after:block after:w-64 after:h-px after:bg-gray-700">
+        class="reveal flex items-center text-2xl font-semibold text-white mb-12 after:content-[''] after:ml-5 after:block after:flex-1 after:max-w-[16rem] after:h-px after:bg-gray-700">
         <span class="text-primary-500 mr-2 mono">02.</span> Where I've Worked
       </h2>
       <div class="space-y-8">
@@ -379,7 +390,7 @@
     <!-- Projects Section -->
     <section id="projects" class="py-32" data-label="03. Projects">
       <h2
-        class="reveal flex items-center text-2xl font-semibold text-white mb-12 after:content-[''] after:ml-5 after:block after:w-64 after:h-px after:bg-gray-700">
+        class="reveal flex items-center text-2xl font-semibold text-white mb-12 after:content-[''] after:ml-5 after:block after:flex-1 after:max-w-[16rem] after:h-px after:bg-gray-700">
         <span class="text-primary-500 mr-2 mono">03.</span> Some Things I've Built
       </h2>
       <div class="space-y-24">

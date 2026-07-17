@@ -171,6 +171,72 @@ body::before {
 }
 
 /* ================================
+   Hero: gradient name, status pill, ghost CTA
+================================ */
+.gradient-text {
+    background: linear-gradient(120deg, #ffffff 0%, #ccd6f6 40%, #64ffda 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64ffda;
+    background: rgba(100, 255, 218, 0.07);
+    border: 1px solid rgba(100, 255, 218, 0.2);
+    border-radius: 9999px;
+    letter-spacing: 0.02em;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #64ffda;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.status-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #64ffda;
+    animation: statusPulse 2s ease-out infinite;
+}
+
+@keyframes statusPulse {
+    0%   { transform: scale(1);   opacity: 0.7; }
+    70%  { transform: scale(2.6); opacity: 0;   }
+    100% { transform: scale(2.6); opacity: 0;   }
+}
+
+.cta-btn-ghost {
+    position: relative;
+    transition: color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.cta-btn-ghost:hover {
+    color: #64ffda;
+    background: rgba(100, 255, 218, 0.04);
+    transform: translateY(-2px);
+}
+
+.cta-btn-ghost:hover span {
+    transform: translateX(3px);
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+/* ================================
    Hero Animations
 ================================ */
 .js .hero-animate {
@@ -907,5 +973,8 @@ body::before {
         animation: none !important;
         transform: none !important;
         opacity: 1 !important;
+    }
+    .status-dot::after {
+        animation: none !important;
     }
 }
