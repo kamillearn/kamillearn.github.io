@@ -259,7 +259,6 @@ class CustomNavbar extends HTMLElement {
                     <li><a href="#experience"><span style="color:#64ffda;margin-right:4px">02.</span> Experience</a></li>
                     <li><a href="#projects"><span style="color:#64ffda;margin-right:4px">03.</span> Projects</a></li>
                     <li><a href="#contact"><span style="color:#64ffda;margin-right:4px">04.</span> Contact</a></li>
-                    <li><a href="#" class="resume-btn">Resume</a></li>
                 </ul>
             </nav>
 
@@ -271,7 +270,6 @@ class CustomNavbar extends HTMLElement {
                 <a href="#experience"><span class="drawer-num">02.</span>Experience</a>
                 <a href="#projects"><span class="drawer-num">03.</span>Projects</a>
                 <a href="#contact"><span class="drawer-num">04.</span>Contact</a>
-                <a href="#" class="resume-btn-mobile">Resume</a>
             </div>
         `;
 
